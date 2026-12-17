@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NAINA — A Love Beyond Words</title>
+<meta name="claude:search" content="A cinematic romantic website for a wife named Naina: sealed envelope intro, love letter, reasons cards, timeline, photo gallery, open-when letters, promises, a clickable night sky, love calculator, secret treasure room and a final surprise. Dark burgundy and champagne gold, like a luxury fashion campaign or digital love diary.">
+<meta name="description" content="NAINA — One Heart. One Soul. A Million Reasons to Love You.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E❤️%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&family=Great+Vibes&display=swap">
+<style>
+:root{--ink:#0a0509;--wine:#5a0f23;--burg:#7b1530;--gold:#d8b878;--blush:#f4cdd5;--ivory:#f8f0e3;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif;--script:'Great Vibes',cursive;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:70px;height:100%}
+body{margin:0;background:var(--ink);color:var(--ivory);font:300 17px/1.7 var(--sans);overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.1}
+h2{font-size:clamp(2rem,5vw,3.6rem);text-align:center;max-width:900px;margin:0 auto 2.5rem;background:linear-gradient(90deg,var(--gold),var(--blush),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.script{font-family:var(--script);color:var(--blush)}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+section{padding:6rem 1.2rem;position:relative}
+.wrap{max-width:1100px;margin:auto}
+.btn{background:linear-gradient(135deg,var(--burg),var(--wine));border:1px solid var(--gold);color:var(--ivory);padding:.9rem 1.8rem;border-radius:99px;letter-spacing:.12em;font-size:.8rem;text-transform:uppercase;transition:.3s}
+.btn:hover{box-shadow:0 0 28px #d8b87855;transform:translateY(-2px)}
+.btn.ghost{background:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:center;gap:clamp(.8rem,3vw,2.4rem);padding:calc(.9rem + env(safe-area-inset-top,0px)) 1rem .9rem;background:#0a0509cc;backdrop-filter:blur(10px);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--gold);text-decoration:none;opacity:.85}nav a:hover{opacity:1;color:var(--blush)}
+#intro{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 30%,#3a0a1a,#0a0509 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.5rem;transition:opacity 1.6s,visibility 1.6s}
+#intro.gone{opacity:0;visibility:hidden}
+#intro p{font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,3vw,1.6rem);color:var(--blush);margin:.3rem;opacity:0;animation:fi 1.6s forwards}
+#intro p:nth-of-type(2){animation-delay:2s}#intro p:nth-of-type(3){animation-delay:4s}
+#intro h1{font-size:clamp(3rem,12vw,7rem);color:var(--gold);opacity:0;animation:fi 2s 6s forwards;letter-spacing:.15em}
+#intro .btn{opacity:0;animation:fi 1.5s 7.5s forwards}
+@keyframes fi{to{opacity:1}}
+.env{position:relative;width:min(260px,70vw);height:170px;margin:0 0 1.4rem;background:linear-gradient(#f3e4cf,#e6cfae);border-radius:6px;box-shadow:0 20px 60px #000a}
+.env .flap{position:absolute;top:0;left:0;width:100%;height:60%;background:#e0c7a4;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1.2s;z-index:3}
+.env .paper{position:absolute;left:8%;right:8%;top:8%;bottom:8%;background:var(--ivory);transition:transform 1.2s .6s;z-index:1}
+.env.open .flap{transform:rotateX(180deg);z-index:0}.env.open .paper{transform:translateY(-70px)}
+.seal{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-8px 0 0 -23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c0304f,#6a0f26);box-shadow:0 3px 8px #0008,inset 0 0 6px #0009;z-index:4;display:grid;place-items:center;color:var(--gold);transition:opacity .5s}
+.env.open .seal{opacity:0}
+canvas.bg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main,footer{position:relative;z-index:1}
+#hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 100%,#5a0f2399,transparent 65%)}
+#hero h1{font-size:clamp(2.6rem,8vw,6rem);max-width:950px;background:linear-gradient(180deg,var(--ivory),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+#hero h1 span{display:inline-block;opacity:0;transform:translateY(30px);animation:up .9s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+#hero .brand{letter-spacing:.4em;font-size:.8rem;color:var(--gold);margin-bottom:1.5rem}
+#hero p.sub{max-width:620px;margin:1.5rem auto;font-size:1.1rem}
+.tag{font-family:var(--script);font-size:1.8rem;color:var(--blush)}
+.ctas{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin:1.5rem 0}
+.counter{font-family:var(--serif);font-size:1.3rem;font-style:italic;color:var(--blush)}.counter b{font-size:2rem;color:var(--gold);font-style:normal}
+.paper-letter{max-width:760px;margin:auto;padding:3rem clamp(1.5rem,5vw,4rem);color:#3a2418;background:repeating-linear-gradient(#f6ecd8,#f6ecd8 31px,#ecdcc0 32px),#f6ecd8;border-radius:4px;box-shadow:0 30px 80px #000c;font-family:var(--serif);font-size:1.3rem;line-height:1.9}
+.paper-letter p{opacity:0;transform:translateY(14px);transition:1.2s}.paper-letter p.on{opacity:1;transform:none}
+.paper-letter .script{color:#7b1530;font-size:2.2rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:1.5rem}
+.tabs button{background:none;border:1px solid #d8b87866;border-radius:99px;padding:.35rem 1rem;font-size:.85rem;color:var(--gold)}
+.tabs button.on{background:var(--burg);color:var(--ivory)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.1rem}
+.card{perspective:900px;height:150px;background:none;border:0;padding:0}
+.card .in{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}
+.card.flip .in{transform:rotateY(180deg)}
+.card .f,.card .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;display:grid;place-items:center;padding:1.1rem;text-align:center;border:1px solid #d8b87855}
+.card .f{background:linear-gradient(145deg,#2a0a14,#14060c);color:var(--gold);font-family:var(--serif);font-size:1.3rem}
+.card .b{background:linear-gradient(145deg,var(--burg),var(--wine));transform:rotateY(180deg);font-family:var(--serif);font-size:1.1rem;line-height:1.4}
+.card:hover .f{box-shadow:0 0 24px #d8b87833}
+.rand{text-align:center;margin:2rem 0}.rand output{display:block;font-family:var(--serif);font-style:italic;font-size:1.6rem;color:var(--blush);min-height:3.5rem;margin-top:1rem}
+.tl{position:relative;max-width:760px;margin:auto;padding-left:2rem;border-left:1px solid var(--gold)}
+.tl article{margin-bottom:2.5rem;position:relative}
+.tl article::before{content:'❤';position:absolute;left:-2.75rem;top:0;color:var(--gold);background:var(--ink);font-size:1rem}
+.tl small{color:var(--gold);letter-spacing:.1em}
+.tl h3{font-size:1.8rem;color:var(--blush)}
+.ph{aspect-ratio:3/2;border:1px dashed #d8b87877;border-radius:10px;margin-top:.8rem;display:grid;place-items:center;color:#d8b87899;font-size:.85rem;cursor:pointer;background-size:cover;background-position:center;overflow:hidden}
+.gal{columns:3 220px;column-gap:1rem}
+.gal figure{margin:0 0 1rem;break-inside:avoid}
+.gal .ph{margin:0}.gal figcaption{font-family:var(--script);color:var(--blush);font-size:1.4rem;text-align:center}
+#lb{position:fixed;inset:0;z-index:90;background:#000e;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1rem}
+#lb.on{display:flex}#lb .ph{width:min(90vw,900px);max-height:70vh;cursor:default;border-style:solid}
+.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.2rem}
+.lt{background:#e9d3b2;color:#4a1a22;border:0;border-radius:6px;padding:2.4rem 1rem 1.4rem;font-family:var(--serif);font-size:1.15rem;position:relative;transition:.3s;box-shadow:0 8px 24px #0008}
+.lt::before{content:'';position:absolute;inset:0 0 auto;height:55%;background:#dcbf97;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:6px 6px 0 0}
+.lt span{position:relative;z-index:1}.lt::after{content:'❤';position:absolute;left:50%;top:38%;transform:translateX(-50%);color:#fff;background:var(--burg);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.8rem}
+.lt:hover{transform:translateY(-6px) rotate(-1deg)}
+dialog{background:#f6ecd8;color:#3a2418;border:0;border-radius:6px;max-width:min(640px,92vw);padding:2.2rem;font-family:var(--serif);font-size:1.25rem;line-height:1.8;box-shadow:0 0 80px #000}
+dialog::backdrop{background:#000c}dialog h3{color:var(--burg);margin-bottom:1rem}
+dialog form{text-align:right}dialog .btn{margin-top:1rem}
+.sky{height:70vh;min-height:420px;border:1px solid #d8b87833;border-radius:18px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 70% 20%,#1b1040,#07040f)}
+.sky canvas{width:100%;height:100%;display:block;cursor:pointer}
+.sky .moon{position:absolute;right:10%;top:10%;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8e4,#e4cf9c);box-shadow:0 0 60px 20px #f4e4b055}
+.skymsg{text-align:center;font-family:var(--serif);font-style:italic;font-size:1.4rem;color:var(--blush);min-height:4rem;margin-top:1.2rem}
+.future{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.future div{padding:2rem 1.5rem;border-radius:16px;background:linear-gradient(160deg,#2a0a14,#12060b);border:1px solid #d8b87833;text-align:center}
+.future i{font-size:3rem;display:block;font-style:normal}.future h3{color:var(--gold);margin:.6rem 0}
+.calc{text-align:center}.calc .row{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;margin:1.5rem 0}
+.calc output{display:block;font-family:var(--serif);font-size:1.8rem;color:var(--blush);min-height:5rem}
+.key{font-size:5rem;background:none;border:0;animation:glow 2s infinite alternate;display:block;margin:1rem auto}
+@keyframes glow{to{filter:drop-shadow(0 0 20px var(--gold));transform:rotate(-8deg)}}
+#vault{display:none;max-width:800px;margin:2rem auto 0}#vault.on{display:block}
+#vault h3{color:var(--gold);margin:1.6rem 0 .5rem}#vault li{margin:.4rem 0;font-family:var(--serif);font-size:1.25rem}
+#finale{min-height:100vh;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 50%,#3a0a1a,#050205 75%);overflow:hidden}
+#finale canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#finale .ln{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,3.2vw,2rem);max-width:760px;margin:1rem auto;opacity:0;transform:translateY(20px);transition:2s;position:relative}
+#finale .ln.on{opacity:1;transform:none}
+#finale .big{font-size:clamp(2.5rem,9vw,6.5rem);font-style:normal;line-height:1.05;color:var(--gold);text-shadow:0 0 40px #d8b87866}
+#last{position:relative;font-family:var(--serif);font-size:clamp(1.3rem,3vw,2rem);max-width:700px;margin-top:2rem;display:none;color:var(--blush)}
+footer{text-align:center;padding:3rem 1rem 4.5rem;color:var(--gold);font-family:var(--script);font-size:1.8rem}
+#player{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:.6rem;background:#1a0710ee;border:1px solid #d8b87866;border-radius:99px;padding:.4rem .9rem}
+#player button{background:none;border:0;color:var(--gold);font-size:1.1rem;padding:.2rem}
+#player input{width:70px;accent-color:var(--gold)}
+.vis{display:flex;gap:2px;align-items:end;height:18px}.vis i{width:3px;height:4px;background:var(--gold);border-radius:2px}
+.vis.on i{animation:bar .8s infinite alternate}.vis i:nth-child(2){animation-delay:.2s}.vis i:nth-child(3){animation-delay:.4s}.vis i:nth-child(4){animation-delay:.1s}
+@keyframes bar{to{height:18px}}
+.heart{position:fixed;bottom:-30px;z-index:5;pointer-events:none;animation:rise 4s forwards}
+@keyframes rise{to{transform:translateY(-110vh) rotate(20deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+</style></head><body>
+<canvas class="bg" id="bg" aria-hidden="true"></canvas>
+
+<div id="intro" role="dialog" aria-label="Opening">
+ <div class="env" id="env"><div class="paper"></div><div class="flap"></div><div class="seal">❤</div></div>
+ <p>Some stories are written by destiny…</p><p>Some people make life beautiful…</p><p>And some people become your entire world.</p>
+ <h1>NAINA ❤️</h1>
+ <button class="btn" id="enter" style="margin-top:1.5rem">Enter my little universe</button>
+</div>
+
+<nav aria-label="Main"><a href="#hero">Home</a><a href="#letter">Love Letter</a><a href="#story">Our Story</a><a href="#gallery">Gallery</a><a href="#surprises">Surprises</a><a href="#finale">Forever</a></nav>
+
+<main>
+<section id="hero"><div class="brand">NAINA — A LOVE BEYOND WORDS</div>
+ <h1 id="h1"></h1>
+ <p class="sub">NAINA, this little universe is dedicated to the person who makes ordinary moments extraordinary.</p>
+ <div class="tag">One Heart. One Soul. A Million Reasons to Love You.</div>
+ <div class="ctas"><a class="btn" href="#story">Explore Our Love Story</a><a class="btn ghost" href="#surprises">Discover Your Surprises</a></div>
+ <div class="counter"><b id="cnt">0</b> reasons so far.<br>Every second, another reason to love you.</div>
+</section>
+
+<section id="letter"><div class="wrap"><h2>A letter I wish I could read to you.</h2>
+ <div class="paper-letter" id="paper"></div>
+ <p style="text-align:center;margin-top:2rem"><button class="btn" id="reread">Read My Heart Again ❤️</button></p></div></section>
+
+<section id="reasons"><div class="wrap"><h2>Reasons why I love NAINA</h2>
+ <div class="tabs" id="rtabs"></div><div class="grid" id="rgrid"></div>
+ <div class="rand"><button class="btn" id="rbtn">Give me a random reason</button><output id="rout" aria-live="polite"></output></div></div></section>
+
+<section id="story"><div class="wrap"><h2>Our love story</h2>
+ <p style="text-align:center;margin-top:-1.5rem;opacity:.7">Tap any date, title, text or photo to make it yours.</p>
+ <div class="tl" id="tl"></div></div></section>
+
+<section id="gallery"><div class="wrap"><h2>Every picture has a little piece of my heart.</h2>
+ <div class="gal" id="gal"></div>
+ <p style="text-align:center"><button class="btn" id="slide">Start slideshow</button></p></div></section>
+<div id="lb" role="dialog" aria-label="Photo viewer"><div class="ph" id="lbph"></div><div class="script" id="lbcap" style="font-size:2rem"></div><div><button class="btn ghost" id="lbprev">Previous</button> <button class="btn ghost" id="lbnext">Next</button> <button class="btn" id="lbx">Close</button></div></div>
+
+<section id="surprises"><div class="wrap">
+ <h2>Open when you need me</h2><div class="letters" id="open"></div>
+ <h2 style="margin-top:6rem">Why you are my favourite person</h2><div class="grid" id="favs"></div>
+ <h2 style="margin-top:6rem">Promises that come from the deepest part of my heart.</h2><div class="grid" id="prom"></div></div></section>
+
+<section><div class="wrap"><h2>A sky full of love</h2>
+ <div class="sky"><div class="moon"></div><canvas id="sky" aria-label="Night sky. Tap a star for a secret message."></canvas></div>
+ <div class="skymsg" id="skymsg">Even the universe feels smaller compared to the love I have for you.</div></div></section>
+
+<section><div class="wrap"><h2>My favourite future is the one with you in it.</h2><div class="future" id="fut"></div></div></section>
+
+<section><div class="wrap calc"><h2>How much do you think I love you?</h2>
+ <div class="row" id="crow"></div><output id="cout" aria-live="polite"></output></div></section>
+
+<section><div class="wrap" style="text-align:center"><h2>The secret treasure room</h2>
+ <p class="script" style="font-size:2rem">Some surprises are only for the person who owns my heart.</p>
+ <button class="key" id="key" aria-label="Use the golden key">🗝️</button>
+ <div id="vault"></div></div></section>
+
+<section id="finale"><canvas id="fc" aria-hidden="true"></canvas><div id="fl" style="position:relative"></div>
+ <button class="btn" id="lastbtn" style="position:relative;display:none;margin-top:2rem">One last surprise ❤️</button>
+ <div id="last"><p>NAINA, I LOVE YOU MORE THAN WORDS COULD EVER EXPLAIN.</p><p>TODAY, TOMORROW, AND IN EVERY TOMORROW AFTER THAT.</p><p class="script" style="font-size:2.6rem">Forever yours. ❤️</p></div></section>
+</main>
+<footer>Made with endless love, exclusively for NAINA. ❤️</footer>
+
+<dialog id="dlg"><h3 id="dt"></h3><p id="db"></p><form method="dialog"><button class="btn">Close</button></form></dialog>
+
+<div id="player"><div class="vis" id="vis"><i></i><i></i><i></i><i></i></div>
+ <button id="pp" aria-label="Play or pause music">▶</button><button id="mu" aria-label="Mute or unmute">🔊</button>
+ <input id="vol" type="range" min="0" max="1" step=".05" value=".5" aria-label="Volume"></div>
+
+<script>
+const $=s=>document.querySelector(s),R=(a)=>a[Math.floor(Math.random()*a.length)];
+/* ---------- CONTENT (edit freely) ---------- */
+const AUDIO_URL=""; // put your own music file URL here; if empty, a soft built-in melody plays
+const LETTER=["My dearest NAINA,","There are people who enter your life and people who change it. You did both. Before you, I knew what happiness looked like from the outside. With you, I learned what it feels like from the inside: quiet, warm, and certain.","You are irreplaceable, and I say that without a single doubt. No one else carries your kindness, your way of making a room softer just by walking in, your laugh that undoes my worst days. I could search every corner of the world and never find a second you.","Thank you. For your patience on days I did not deserve it, for your strength when you pretended you had none, for the countless small things you do that you never ask to be noticed for. I notice, NAINA. I notice everything, and I am grateful for all of it.","I dream of growing old with you. Of slow mornings and late-night talks, of grey hair and the same jokes told for the thousandth time. I want to be the person you reach for when the world is loud, and the one sitting beside you when it is quiet.","I promise you loyalty that does not bend, respect that does not fade, and honesty even when it is hard. I promise to choose you again every single day, not because I have to, but because my heart simply knows no other direction.","My only wish is to make you smile, every day, for the rest of my life. If I can do that, I will have done the most important thing I was ever meant to do.","Forever and always yours,","<span class='script'>Your husband ❤️</span>"];
+const RE={"Her personality":["You make ordinary days feel like occasions.","You are brave in ways you never brag about.","Your mind is sharp and your heart is sharper.","You are real, and I never have to guess who you are.","You make people feel seen.","You are gracious even when life is not."],
+"Her smile":["Your smile resets my entire day.","Your laugh is my favourite sound.","The way your eyes smile before your lips do.","You smile at the smallest joys, and it teaches me to as well.","Your smile is the first thing I look for in any room.","Even your half-smile of mischief is a masterpiece."],
+"Her kindness":["You are kind when nobody is watching.","You forgive more generously than most people ever could.","You give without keeping score.","You carry other people’s worries gently.","Your kindness is never loud, and always felt.","You make strangers feel welcome."],
+"Her little habits":["The tiny faces you make when you think I’m not looking.","How you hum without noticing.","Your stubborn little opinions, which are usually right.","The way you say my name.","How you steal the blanket and the best bite of food.","Your sleepy voice."],
+"Her beautiful heart":["Your heart has no cruelty in it.","You love deeply and loyally.","You hold on to what matters.","You are soft and strong at the same time.","Your heart is the safest place I know.","You choose love even when it is the harder road."],
+"Her presence":["Home is wherever you are.","Silence beside you is my favourite kind.","Your presence calms a storm I did not know I carried.","The air feels warmer when you walk in.","You make waiting for you worth it.","Time forgets itself near you."],
+"Her importance in my life":["You are my first thought and my last.","You are my best decision.","Without you, my good news would feel incomplete.","You are my peace, my partner, my person.","You made me better without ever trying to change me.","You are the reason I believe in forever."],
+"Our future together":["I want every sunrise of the future with you.","I want to grow old being annoyed by you tenderly.","I want to see the world with your hand in mine.","I want to cheer for your dreams the loudest.","I want a thousand quiet evenings beside you.","I want you, in every version of tomorrow."]};
+const OPEN=[["Open when you miss me","Close your eyes and feel my arms around you, because that is where my heart always is. Distance is only a word; I carry you with me everywhere. Every hour apart is just another one closer to seeing you again. Missing you means I have something precious worth missing, and I am so lucky for that."],
+["Open when you feel sad","I wish I could take every tear and carry it for you. This feeling is real, but it is not forever. You have survived every hard day so far, and you will survive this one too. Cry if you need to. Then lean on me, because I am not going anywhere."],
+["Open when you are angry","It is okay to be angry. Take a breath. Whatever has happened, remember that I am on your side, always. If I am the reason, I am sorry, and I will listen to every word. We are a team, and no argument is bigger than us."],
+["Open when you need a hug","Come here. Imagine me holding you tight, your head on my shoulder, the world held at a distance. You are safe. You are loved. And the moment I see you, I will hug you for as long as you want."],
+["Open when you cannot sleep","Let your thoughts go slowly, like clouds. Breathe in, breathe out. Everything that worries you can wait until morning. Think of one good thing about today, then another. I am right there in spirit, watching over you. Sleep well, my love."],
+["Open when you feel lonely","You are never alone, NAINA, even when it feels that way. There is someone in this world who thinks of you constantly and loves you without conditions. Call me, message me, or just remember me. I am one thought away."],
+["Open when you need motivation","You are far stronger than you believe. Look at everything you have already done that once seemed impossible. Take one small step today. I believe in you completely, and I will be at the finish line, proud, no matter how long it takes."],
+["Open when you need to smile","Remember the silliest thing we ever laughed about. Now picture me making that ridiculous face on purpose. Smile. There it is, the smile that fixes everything. Keep it for a moment. It looks wonderful on you."],
+["Open when you doubt yourself","Stop for a moment. The woman I see is capable, brilliant and deeply good. Doubt is just fear dressed up as honesty. I have watched you grow and rise, and I have never once doubted you. Trust yourself the way I trust you."],
+["Open when you want to feel special","You are special without needing a reason. You are the person I would choose out of everyone, every time. Treat yourself today, because you deserve to be treated like the treasure you are to me."],
+["Open when you need reassurance","I love you. Not a little, not sometimes, but completely and steadily. Nothing has changed, nothing will. We will face every uncertainty together, and my commitment to you is not up for question. It is the one thing in the world I am sure of."],
+["Open whenever you want to know how much I love you","More than the stars can count, more than the ocean has waves, more than any language has words. I love you in the morning, in the middle of the day, in the dark. And whatever number you imagine, it is still not enough."]];
+const FAV=["Your warmth","Your loyalty","Your intelligence","Your calm strength","Your laugh","Your eyes","Your patience","Your elegance","Your honesty","Your courage","Your voice","Your humility","Your kindness to everyone","Your sense of humour","Your grace under pressure","Your gentle hands","Your beautiful mind","Your generosity","Your resilience","Your charm","Your sparkle","Your protectiveness of those you love","Your sweetness","The way you listen","The way you care","The way you dream","The way you forgive","The way you glow when you are happy","The way you light up my world","The way you are simply you"];
+const PROM=["I will always be loyal to you.","I will respect you in every word and action.","I will be honest, even when it is hard.","I will earn your trust every single day.","I will try to understand before I react.","I will be your emotional support, always.","I will be patient with you and with myself.","I will protect you, your peace and your dignity.","I will work to make you happy.","I will be your true partner, not just your companion.","I will communicate openly and never let silence grow walls.","I will stay committed through every season of life.","I will listen when you need to be heard.","I will celebrate your wins as my own.","I will hold you through your losses.","I will say sorry when I am wrong.","I will never take you for granted.","I will make time for us, always.","I will support your dreams, however big.","I will keep choosing you, daily.","I will not let small things become big hurts.","I will speak kindly of you everywhere.","I will make you laugh every day I can.","I will be your safe place.","I will keep growing, so we grow together.","I will cherish every ordinary day with you.","I will keep love gentle and alive.","I will stand beside you against anything.","I will keep surprising you.","I will love you until my last breath."];
+const STARS=["You are the brightest star in my sky.","Thank you for being mine.","I fall for you a little more each day.","You are my favourite hello.","Home is you.","I would find you in any universe.","You make my heart quiet and loud at once.","Every wish I make, I make for us."];
+const FUT=[["🌱","Growing together","Learning, changing and becoming better, side by side."],["✈️","Travelling together","New skies, new streets, and always your hand in mine."],["📸","Building memories","Moments saved in our hearts long after the photos fade."],["🤝","Supporting each other’s dreams","Your goals will always be my goals too."],["🥂","Celebrating little victories","Every small win deserves a toast with you."],["🌅","Growing old together","Silver hair, the same jokes, and the same love."]];
+const TREAS={"10 secret love messages":["I still get butterflies when you text.","You are my favourite notification.","I love you even when you are asleep.","My heart skips when you walk in.","You are the answer to a prayer I did not know I made.","I think of you when I laugh, because you are the reason.","I love our silence as much as our talk.","Being yours is my proudest title.","I would wait a thousand years for you.","You are my always."],
+"5 hidden compliments":["You look beautiful when you are thinking.","You are even more beautiful when you are kind.","Your presence is elegant without effort.","You carry yourself like a queen.","You are the most stunning person I know, inside and out."],
+"5 reasons to smile":["Because I am yours.","Because tomorrow is another day with you in it.","Because you are loved beyond measure.","Because you have survived everything so far.","Because somewhere, someone is smiling just thinking of you."],
+"A special secret letter":["NAINA, if you are reading this, you found the key to my heart, and it was always yours. Whatever I have not said out loud enough, know it now: you are my peace, my pride, my greatest blessing. Thank you for being you. I love you, endlessly."]};
+const TL=[["The Beginning","Add your date","Write how it all began, in your own words."],["The First Special Moment","Add your date","The moment you knew something was different."],["The Beautiful Memories","Add your date","Laughter, trips, ordinary days that became treasures."],["The Moments I Never Want to Forget","Add your date","The ones that live in your heart."],["The Dreams We Share","Add your date","The future you are building together."],["Forever and Beyond","Always","And this story never ends."]];
+const GAL=["Our first smile","A moment I treasure","Your beautiful eyes","Together","Pure happiness","My favourite memory","Just us","Forever"];
+const FIN=["NAINA…","If I could choose one person in every lifetime, I would choose you.","If the world gave me another chance to start again, my heart would still find its way to you.","You are my favourite thought, my sweetest happiness and my forever person.","I don’t need a perfect world. I just need a beautiful life with you.","<span class='big'>IN EVERY LIFETIME, IT WILL ALWAYS BE YOU.</span>"];
+/* ---------- UTIL ---------- */
+const dlg=$('#dlg');const show=(t,b)=>{$('#dt').textContent=t;$('#db').textContent=b;dlg.showModal()};
+const burst=(n=18)=>{for(let i=0;i<n;i++){const h=document.createElement('div');h.className='heart';h.textContent=R(['❤','✨','💛','🌹']);h.style.left=Math.random()*100+'vw';h.style.fontSize=12+Math.random()*22+'px';h.style.animationDuration=3+Math.random()*3+'s';document.body.append(h);setTimeout(()=>h.remove(),6500)}};
+const cards=(el,arr)=>{arr.forEach((r,i)=>{const [f,b]=Array.isArray(r)?r:[r[0]?'❤':'',r];const c=document.createElement('button');c.className='card';c.setAttribute('aria-label','Reveal');c.innerHTML=`<div class="in"><div class="f">${f}</div><div class="b">${b}</div></div>`;c.onclick=()=>{c.classList.toggle('flip');if(c.classList.contains('flip'))burst(4)};el.append(c)})};
+/* ---------- BACKGROUND PARTICLES ---------- */
+const bg=$('#bg'),bx=bg.getContext('2d');let P=[];
+const fit=()=>{bg.width=innerWidth;bg.height=innerHeight};fit();addEventListener('resize',fit);
+for(let i=0;i<70;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.4,s:Math.random()*.0004+.0001,a:Math.random()});
+(function loop(){bx.clearRect(0,0,bg.width,bg.height);P.forEach(p=>{p.y-=p.s;p.a+=.02;if(p.y<0)p.y=1;bx.fillStyle=`rgba(216,184,120,${.25+.35*Math.sin(p.a)})`;bx.beginPath();bx.arc(p.x*bg.width,p.y*bg.height,p.r,0,7);bx.fill()});requestAnimationFrame(loop)})();
+/* ---------- INTRO + MUSIC ---------- */
+let ac,gain,audioEl,playing=false;
+function startMusic(){if(playing)return;playing=true;$('#pp').textContent='❚❚';$('#vis').classList.add('on');
+ if(AUDIO_URL){audioEl=audioEl||Object.assign(new Audio(AUDIO_URL),{loop:true});audioEl.volume=$('#vol').value;audioEl.play().catch(()=>{});return}
+ ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();gain=gain||ac.createGain();gain.gain.value=$('#vol').value*.25;gain.connect(ac.destination);
+ const notes=[261.6,329.6,392,523.3,392,329.6,293.7,349.2,440,587.3,440,349.2];let i=0;
+ window.mt=setInterval(()=>{if(!playing)return;const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=notes[i++%notes.length];g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(.9,ac.currentTime+.4);g.gain.linearRampToValueAtTime(0,ac.currentTime+2.4);o.connect(g);g.connect(gain);o.start();o.stop(ac.currentTime+2.5)},1100)}
+function stopMusic(){playing=false;$('#pp').textContent='▶';$('#vis').classList.remove('on');audioEl&&audioEl.pause();clearInterval(window.mt)}
+$('#pp').onclick=()=>playing?stopMusic():startMusic();
+let muted=false;$('#mu').onclick=()=>{muted=!muted;$('#mu').textContent=muted?'🔇':'🔊';applyVol()};
+const applyVol=()=>{const v=muted?0:$('#vol').value;if(audioEl)audioEl.volume=v;if(gain)gain.gain.value=v*.25};$('#vol').oninput=applyVol;
+$('#enter').onclick=()=>{$('#env').classList.add('open');burst(40);startMusic();setTimeout(()=>$('#intro').classList.add('gone'),1800);setTimeout(()=>{$('#intro').style.display='none';runHero()},3500)};
+/* ---------- HERO ---------- */
+function runHero(){if($('#h1').children.length)return;"MY WORLD IS MORE BEAUTIFUL WITH YOU.".split(' ').forEach((w,i)=>{const s=document.createElement('span');s.textContent=w+'\u00a0';s.style.animationDelay=i*.25+'s';$('#h1').append(s)})}
+runHero();let n=0;setInterval(()=>{$('#cnt').textContent=(++n).toLocaleString()},1000);
+setInterval(()=>{if(Math.random()<.5)burst(1)},1800);
+/* ---------- LETTER ---------- */
+function reveal(){const c=$('#paper');c.innerHTML=LETTER.map(t=>`<p>${t}</p>`).join('');[...c.children].forEach((p,i)=>setTimeout(()=>p.classList.add('on'),400+i*1400))}
+let seen=false;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting&&!seen){seen=true;reveal()}},{threshold:.15}).observe($('#paper'));
+$('#reread').onclick=()=>{reveal();burst(10)};
+/* ---------- REASONS ---------- */
+const all=[];Object.entries(RE).forEach(([k,v])=>v.forEach(t=>all.push([k,t])));
+const tabs=['All',...Object.keys(RE)];
+function drawR(cat='All'){$('#rgrid').innerHTML='';cards($('#rgrid'),all.filter(a=>cat=='All'||a[0]==cat).map(a=>[a[0],a[1]]));[...$('#rtabs').children].forEach(b=>b.classList.toggle('on',b.textContent==cat))}
+tabs.forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>drawR(t);$('#rtabs').append(b)});drawR();
+$('#rbtn').onclick=()=>{$('#rout').textContent=R(all)[1];burst(8)};
+/* ---------- TIMELINE ---------- */
+TL.forEach(([h,d,t])=>{const a=document.createElement('article');a.innerHTML=`<small contenteditable>${d}</small><h3 contenteditable>${h}</h3><p contenteditable>${t}</p><div class="ph" role="button" tabindex="0">Add a photograph</div>`;pick(a.querySelector('.ph'));$('#tl').append(a)});
+function pick(el){const go=()=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>{const f=i.files[0];if(f){el.style.backgroundImage=`url(${URL.createObjectURL(f)})`;el.textContent='';el.dataset.has=1}};i.click()};el.onclick=go;el.onkeydown=e=>{if(e.key=='Enter')go()}}
+/* ---------- GALLERY ---------- */
+let gi=0,timer;const gh=[2,1.3,1.7,1,1.5,1.2,1.8,1.1];
+GAL.forEach((c,i)=>{const f=document.createElement('figure');f.innerHTML=`<div class="ph" style="aspect-ratio:3/${gh[i]*2};cursor:zoom-in" tabindex="0" role="button" aria-label="Open photo: ${c}">Your photo here</div><figcaption>${c}</figcaption>`;f.querySelector('.ph').onclick=()=>open(i);f.querySelector('.ph').onkeydown=e=>e.key=='Enter'&&open(i);$('#gal').append(f)});
+const figs=()=>[...$('#gal').children];
+function open(i){gi=(i+GAL.length)%GAL.length;const p=figs()[gi].querySelector('.ph');$('#lbph').style.backgroundImage=p.style.backgroundImage;$('#lbph').textContent=p.style.backgroundImage?'':'Your photo here';$('#lbcap').textContent=GAL[gi];$('#lb').classList.add('on')}
+$('#lbx').onclick=()=>{$('#lb').classList.remove('on');clearInterval(timer);$('#slide').textContent='Start slideshow'};
+$('#lbprev').onclick=()=>open(gi-1);$('#lbnext').onclick=()=>open(gi+1);
+$('#slide').onclick=function(){if(timer&&this.textContent=='Stop slideshow'){clearInterval(timer);this.textContent='Start slideshow';return}open(0);this.textContent='Stop slideshow';timer=setInterval(()=>open(gi+1),3500)};
+addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e.key=='ArrowRight')open(gi+1);if(e.key=='ArrowLeft')open(gi-1);if(e.key=='Escape')$('#lbx').click()});
+/* ---------- OPEN WHEN / FAV / PROMISES ---------- */
+OPEN.forEach(([t,m])=>{const b=document.createElement('button');b.className='lt';b.innerHTML=`<span>${t}</span>`;b.onclick=()=>{b.style.opacity=.7;show(t,m);burst(8)};$('#open').append(b)});
+cards($('#favs'),FAV.map((t,i)=>['❤',t+' — it is one of the countless reasons you are my favourite person.']));
+cards($('#prom'),PROM.map((t,i)=>['✦',t]));
+/* ---------- SKY ---------- */
+const sc=$('#sky'),sx=sc.getContext('2d');let S=[],sh=null;
+const sfit=()=>{const r=sc.getBoundingClientRect();sc.width=r.width;sc.height=r.height;S=[];for(let i=0;i<110;i++)S.push({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.5,a:Math.random()*6,m:i<14?R(STARS):null})};sfit();addEventListener('resize',sfit);
+const CON=[[.15,.5],[.22,.38],[.3,.46],[.38,.3],[.46,.4]];
+function sdraw(t){sx.clearRect(0,0,sc.width,sc.height);S.forEach(s=>{s.a+=.03;const x=s.x*sc.width,y=s.y*sc.height;sx.fillStyle=s.m?`rgba(255,200,215,${.6+.4*Math.sin(s.a)})`:`rgba(255,248,230,${.3+.3*Math.sin(s.a)})`;if(s.m){sx.font=14+'px serif';sx.fillText('❤',x-7,y+5)}else{sx.beginPath();sx.arc(x,y,s.r,0,7);sx.fill()}});
+ sx.strokeStyle='#d8b87855';sx.beginPath();CON.forEach(([x,y],i)=>{i?sx.lineTo(x*sc.width,y*sc.height):sx.moveTo(x*sc.width,y*sc.height)});sx.stroke();
+ if(!sh&&Math.random()<.006)sh={x:Math.random()*sc.width*.6,y:Math.random()*sc.height*.3,l:0};
+ if(sh){sx.strokeStyle='#fff';sx.beginPath();sx.moveTo(sh.x+sh.l,sh.y+sh.l*.5);sx.lineTo(sh.x+sh.l-50,sh.y+sh.l*.5-25);sx.stroke();sh.l+=9;if(sh.l>300)sh=null}
+ requestAnimationFrame(sdraw)}sdraw();
+sc.onclick=e=>{const r=sc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;let b=null,d=.002;S.forEach(s=>{const k=(s.x-x)**2+(s.y-y)**2;if(k<d*8&&k<(b?b.k:9)){b={s,k}}});$('#skymsg').textContent=(b&&b.s.m)||R(STARS);burst(6)};
+/* ---------- FUTURE ---------- */
+FUT.forEach(([i,h,t])=>{const d=document.createElement('div');d.innerHTML=`<i>${i}</i><h3>${h}</h3><p>${t}</p>`;$('#fut').append(d)});
+/* ---------- CALCULATOR ---------- */
+["A little","A lot","Infinity","To the moon and back","More than anything"].forEach(t=>{const b=document.createElement('button');b.className='btn ghost';b.textContent=t;b.onclick=()=>{$('#cout').textContent='Your answer is too small. My love for you has no limit. ❤️';burst(40)};$('#crow').append(b)});
+/* ---------- TREASURE ---------- */
+$('#key').onclick=()=>{$('#key').style.display='none';const v=$('#vault');v.innerHTML=Object.entries(TREAS).map(([k,a])=>`<h3>${k}</h3><ol>${a.map(x=>`<li>${x}</li>`).join('')}</ol>`).join('');v.classList.add('on');burst(50)};
+/* ---------- FINALE ---------- */
+const fl=$('#fl');FIN.forEach(t=>{const p=document.createElement('p');p.className='ln';p.innerHTML=t;fl.append(p)});
+let fdone=false;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting&&!fdone){fdone=true;[...fl.children].forEach((p,i)=>setTimeout(()=>p.classList.add('on'),600+i*2600));setTimeout(()=>{$('#lastbtn').style.display='inline-block'},600+FIN.length*2600)}},{threshold:.3}).observe($('#finale'));
+$('#lastbtn').onclick=function(){this.style.display='none';$('#last').style.display='block';burst(80)};
+const fc=$('#fc'),fx=fc.getContext('2d');let F=[];
+const ffit=()=>{fc.width=fc.offsetWidth;fc.height=fc.offsetHeight};ffit();addEventListener('resize',ffit);
+(function fl2(){fx.clearRect(0,0,fc.width,fc.height);if(F.length<45)F.push({x:Math.random()*fc.width,y:-10,v:.5+Math.random(),r:4+Math.random()*6,a:Math.random()*6,g:Math.random()<.4});
+ F.forEach(p=>{p.y+=p.v;p.a+=.03;p.x+=Math.sin(p.a);fx.fillStyle=p.g?'#d8b87899':'#a01c3caa';fx.beginPath();fx.ellipse(p.x,p.y,p.r,p.r*1.6,p.a,0,7);fx.fill()});F=F.filter(p=>p.y<fc.height+20);requestAnimationFrame(fl2)})();
+</script></body></html>
